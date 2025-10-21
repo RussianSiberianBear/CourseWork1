@@ -5,8 +5,67 @@ public class EmployeeBook {
         this.employees = new Employee[size];
     }
 
+
     public Employee[] getEmployees() {
         return this.employees;
+    }
+
+    public void printAllEmployees() {
+        System.out.println("\n=== Все сотрудники ===");
+        Employee[] employees = this.getEmployees();
+        for (Employee employee : employees) {
+            if (employee != null) {
+                System.out.println(employee);
+            }
+        }
+    }
+
+    public void printFirstEmployeeByDeptAndWage(int dept, int minWage) {
+        Employee empl = this.getEmployeeByDeptAndWage(dept, minWage);
+        if (empl != null) {
+            System.out.println("Первый найденный сотрудник с зарплатой больше " + minWage);
+            empl.printShortInfo();
+        } else {
+            System.out.println("Таких сотрудников нет!");
+        }
+    }
+
+    public void printFirstEmployeesWithLessWages(int wage, int employeeNumber) {
+        Employee[] employees = this.getFirstEmployeesWithLessWages(wage, employeeNumber);
+        System.out.println("Первые " + employeeNumber + " cотрудника/сотрудников с зарплатой меньше " + wage + " рублей:");
+        for (Employee empl2 : employees) {
+            if (empl2 != null) {
+                empl2.printShortInfo();
+            }
+        }
+    }
+
+    public void findEmployeeByDeptAndWage(Employee findEmployee){
+
+        if (this.isEmployeeExixsts(findEmployee)) {
+            System.out.println("Такой сотрудник есть!");
+        } else {
+            System.out.println("Такого сотрудника нет!");
+        }
+    }
+
+    public void findAndPrintEmployeeById(int findId) {
+        Employee findEmplById = this.getEmployeeById(findId);
+        if (findEmplById != null) {
+            System.out.println("Такой сотрудник найден.");
+            System.out.println(findEmplById);
+        } else {
+            System.out.println("Сотрудника с таким ID нет!");
+        }
+    }
+
+    public void performWageIndexation(int dept, float index) {
+        int cnt = this.wageIndexes(dept, index);
+        if (cnt > 0) {
+            System.out.println("Зарплата успешно проиндексирована у " + cnt + " сотрудников");
+        } else {
+            System.out.println("Зарплата не проиндексирована! Возможно ошибка в номере отдела или в нем нет сотрудников!");
+        }
     }
 
     public enum TaxType {
